@@ -97,6 +97,7 @@ h1 { font-family: var(--heading); line-height: .88; font-size: clamp(3.2rem, 8vw
 .media-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: .6rem; background: #0a1c2c }
 .media-card img { width: 100%; height: auto; object-fit: contain }
 .media-card video { width: 100%; aspect-ratio: var(--media-ratio, 16/9); background: #030c14; object-fit: contain }
+.stage-clip video { max-height: 440px }
 .media-card figcaption { font-size: .83rem; color: var(--muted); padding: .55rem .7rem }
 .zoom { display: block; padding: 0; width: 100%; background: #050f18; border: 0; cursor: zoom-in }
 .stage-media .stills img { height: 126px }
