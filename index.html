@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frostbite: Green vs. Red | Abel Abraham Titus</title>
+<meta name="description" content="A Unity game development case study tracing Frostbite, a 30-second Christmas snowball arcade game for Android, from prototype to final gameplay.">
+<link rel="canonical" href="https://abeltitusx.github.io/frostbite-green-vs-red/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Frostbite: Green vs. Red">
+<meta property="og:description" content="A 30-second snowball showdown. Game design and development by Abel Abraham Titus.">
+<meta property="og:image" content="https://abeltitusx.github.io/frostbite-green-vs-red/assets/logo.webp">
+<meta name="theme-color" content="#071727">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to content</a>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header class="bar">
+  <a class="wordmark" href="#overview"><span aria-hidden="true">❄</span> FROSTBITE</a>
+  <button class="nav-toggle" type="button" aria-controls="navigation" aria-expanded="false">Menu</button>
+  <nav id="navigation" aria-label="Case study">
+    <a href="#overview" aria-current="location">Overview</a><a href="#research">Research</a><a href="#mechanics">Game Mechanics</a><a href="#development">Development</a><a href="#showcase">Final Showcase</a><a href="#references">References</a>
+  </nav>
+  <a class="return" href="https://abeltitus006.wixsite.com/abel-abraham-titus-1" target="_top">↖ Portfolio</a>
+</header>
+<main>
+<section id="overview" class="hero" aria-labelledby="title">
+  <div class="hero-scene" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Game design &amp; development <span>·</span> Abel Abraham Titus</p>
+      <h1 id="title">FROSTBITE<span class="subtitle"><b>GREEN</b> <i>VS.</i> <b>RED</b></span></h1>
+      <p class="tagline">A festive snowball showdown where every second counts.</p>
+      <p class="lede">A 2D seasonal mobile game concept designed for Google Pay India.</p>
+      <div class="actions"><a class="button primary" href="#showcase">▶ &nbsp; Watch Gameplay</a><a class="button" href="#mechanics">Explore the Game</a><a class="text-link" href="#development">Development Process ↓</a></div>
+    </div>
+    <img class="hero-logo" width="430" height="430" src="assets/logo.webp" alt="Frostbite game logo with Green Santa and Red Santa in a snowball face-off" fetchpriority="high">
+  </div>
+  <dl class="wrap facts"><div><dt>Engine</dt><dd>Unity 6.7 Beta</dd></div><div><dt>Platform</dt><dd>Android</dd></div><div><dt>Format</dt><dd>2D Arcade · C#</dd></div><div><dt>Match</dt><dd>30 seconds</dd></div></dl>
+</section>
+<section id="research" class="wrap section">
+  <div class="section-head"><p class="eyebrow">Research &amp; concept</p><h2>Designing for a short winter event</h2><p>I developed Frostbite as an independent concept for a potential seasonal experience in Google Pay India. This secondary research puts the design in context and connects the game’s decisions to published examples and technical guidance.</p></div>
+  <div class="cards research">
+    <article><h3>Google Pay seasonal campaigns</h3><p>Festival City used Diwali-themed challenges and collectible shaguns. Cricket Fest combined mini-games and social participation around collectible superfans. An earlier Diwali promotion centered on collecting five stamps. Frostbite carries the seasonal theme into a self-contained arcade match where points come from player actions.</p><p class="sources"><a href="https://support.google.com/pay/india/answer/14147019?hl=en">Festival City ↗</a><a href="https://support.google.com/pay/india/answer/14712573?hl=en-IN">Cricket Fest ↗</a><a href="https://www.youtube.com/watch?v=fh7XE58dY2Q">Diwali stamps ↗</a></p></article>
+    <article><h3>Casual mobile play</h3><p>I used one clear objective, a 30-second countdown, and a portrait layout with dedicated touch buttons to make the first attempt quick to start. Hit feedback makes each successful throw legible. Escalating attack pressure and a score worth beating give the player a reason to retry. Android’s optimization guidance also connects quick load times and responsive touch input to the experience of getting into a game.</p><p class="sources"><a href="https://developer.android.com/games/optimize">Android game performance ↗</a></p></article>
+    <article><h3>Gamification</h3><p>Deterding and colleagues describe gamification as bringing game design elements into non-game contexts. Challenges, scoring, and progress give people a goal within a time-limited event. Here that suggests an optional skill challenge in a payments app. The score records match performance.</p><p class="sources"><a href="https://www.scienceopen.com/document?vid=ba10fa7e-4e7a-4173-8b92-b1013f2b4769">Deterding et al. ↗</a></p></article>
+    <article><h3>Material-inspired interface</h3><p>I used rounded controls, a consistent blue accent, readable type and a clear primary action. Touch-sized controls and visible press feedback support play, while the HUD groups the clock and score away from the bottom controls. Safe-area fitting keeps controls clear of device edges.</p><p class="sources"><a href="https://m3.material.io/">Material Design 3 ↗</a></p></article>
+    <article><h3>Unity 2D and Android</h3><p>Unity’s Rigidbody2D and Collider2D APIs provide tools for moving and detecting contacts between 2D objects. Fast projectiles also benefit from checking the whole distance traveled between updates. Touch input, bounded enemy behavior and reusable projectile objects are ways to keep an arcade arena responsive. On Android, profiling frame pacing and touch latency helps identify platform bottlenecks.</p><p class="sources"><a href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/rigidbody2d">Rigidbody2D ↗</a><a href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/collider2d">Collider2D ↗</a><a href="https://developers.google.com/unity">Google for Unity ↗</a><a href="https://developer.android.com/games/optimize">Android optimization ↗</a></p></article>
+    <article><h3>Rewarded ads on standalone Android</h3><p>AdMob separates SDK initialization, ad availability, display and the reward callback. I used an optional post-defeat revive as the reward. It resumes the current run at its existing score and time. Standalone Android ad placements occur at breaks in play. The Google Pay concept is a separate product context.</p><p class="sources"><a href="https://developers.google.com/admob/unity/quick-start">AdMob quick start ↗</a><a href="https://developers.google.com/admob/unity/rewarded">Rewarded ads ↗</a></p></article>
+  </div>
+  <p class="note">The design opportunity is a Christmas event that is quick to understand, quick to play and worth retrying as a skill challenge.</p>
+</section>
+<section id="mechanics" class="section band"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Game mechanics</p><h2>Thirty seconds in the arena</h2><p>In this single-player, fixed-camera 2D arena, Green Santa plays from the bottom of the portrait screen. Red Santa and two snowmen attack from above. Survive until the clock runs out and earn points with each hit.</p></div>
+  <div class="cards rules"><article><h3 class="green">Green Santa</h3><p>Hold left or right to move along the lower lane. Throw on cooldown or use a short dodge-slide to evade an incoming shot.</p></article><article><h3 class="red">Red Santa <span>+15</span></h3><p>The primary opponent can use single, double and occasional triple attacks, with cues during windup.</p></article><article><h3>Snowmen <span>+10 each</span></h3><p>Two support opponents introduce single-projectile threats from other positions. An enemy hit ends the run unless an eligible revive is taken.</p></article></div>
+  <h3 class="loop-heading">Core gameplay loop</h3>
+  <div class="loop" aria-label="Explore the gameplay loop">
+    <button type="button" aria-pressed="true" data-detail="Start a fresh 30-second run in the arena.">Start</button><button type="button" aria-pressed="false" data-detail="Move horizontally and time your throws around the cooldown.">Move &amp; throw</button><button type="button" aria-pressed="false" data-detail="Read windups and incoming lanes. Reposition or use a dodge-slide.">Dodge</button><button type="button" aria-pressed="false" data-detail="A hit on Red Santa earns 15 points. Either snowman earns 10.">Score</button><button type="button" aria-pressed="false" data-detail="Run out the clock to win. A valid hit sends you to the defeat screen.">Survive or get hit</button><button type="button" aria-pressed="false" data-detail="Review the score, take a revive if offered, or start another match.">Results &amp; retry</button>
+  </div>
+  <p class="loop-detail" aria-live="polite">Start a fresh 30-second run in the arena.</p>
+</div></section>
+<section id="development" class="wrap section">
+  <div class="section-head"><p class="eyebrow">Development process</p><h2>From circles to snowball combat</h2><p>Three iterations turned a simple throwing prototype into a timed Android game with readable attacks, a full interface and a standalone revive flow.</p></div>
+  <ol class="timeline"><li><a href="#stage-1"><img src="assets/stage1-field.webp" alt="" loading="lazy" width="284" height="505"><span>01 · Projectile prototype</span></a></li><li><a href="#stage-2"><img src="assets/stage2-field.webp" alt="" loading="lazy" width="283" height="506"><span>02 · Enemy combat</span></a></li><li><a href="#stage-3"><img src="assets/hud.webp" alt="" loading="lazy" width="450" height="1000"><span>03 · Android refinement</span></a></li></ol>
+  <article id="stage-1" class="stage">
+    <p class="eyebrow">Stage 01</p><h3>Prove the throw and the hit</h3>
+    <p>I built a portrait Unity 2D test with one green circle, three red targets and a plain playfield. With the player and target positions immediately visible, I could evaluate projectile travel and hit detection in the editor before adding enemy offense.</p>
+    <div class="stage-media" data-gallery="stage1"></div>
+  </article>
+  <article id="stage-2" class="stage">
+    <p class="eyebrow">Stage 02</p><h3>Give the enemies a turn</h3>
+    <p>I added enemy snowball throws and player-side hit detection. The engine test turned the playfield into a two-sided exchange with a reason to move defensively. This stage already shows the icy arena, lights and early character sprites. Those elements carried forward as I refined enemy timing and the mobile interface.</p>
+    <div class="stage-media" data-gallery="stage2"></div>
+  </article>
+  <article id="stage-3" class="stage">
+    <p class="eyebrow">Stage 03</p><h3>Finish the arena for mobile</h3>
+    <p>I refined the fixed, orthographic arena into a portrait mobile presentation. It reads as a top-down layout with front-facing character sprites, snowy borders, decorated evergreens and festive lights. The final HUD adds a live score and countdown, while pause, settings, tutorial, victory and defeat screens give the match a complete flow.</p>
+    <div class="cards technical">
+      <article><h4>Enemy behavior</h4><p>An attack director selects patterns and coordinates attack timing. Each enemy cycles through movement, windup, release and recovery. Enemies can estimate whether a player snowball will cross their hit area, then attempt a dodge within their movement bounds. The difficulty profile changes pressure over the match.</p></article>
+      <article><h4>Readable threats</h4><p>I used windup cues and warning reticles to give the player time to react. Attack recovery and the player’s throw and dodge cooldowns create openings. The HUD leaves the center of the arena open so the player can read incoming snowballs.</p></article>
+      <article><h4>AdMob integration</h4><p>The standalone build initializes an ad provider and checks readiness before displaying an optional rewarded revive. If the reward is earned, the run resumes with its existing score and time, a brief protection window and cleared projectiles. Configurable interstitials use the transition out of a results screen.</p></article>
+    </div>
+    <div class="stage-media" data-gallery="stage3"></div>
+  </article>
+</section>
+<section id="showcase" class="section band showcase"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Final showcase</p><h2>On the Android screen</h2><p>See the finished arena, the touch controls and the results flow in the original mobile recording.</p></div>
+  <div class="show-grid">
+    <div class="phone-video"><video controls playsinline preload="none" poster="assets/mobile-poster.webp" aria-label="Frostbite Android gameplay recording" src="assets/mobile.mp4"></video></div>
+    <div><h3>Gameplay &amp; interface</h3><div class="phones" data-gallery="phones"></div>
+    <h3 class="branding-head">App icon &amp; studio splash</h3><div class="branding" data-gallery="branding"></div><p class="muted">The LEVOx Studio mark appears on pure black at launch, then gives way to the main menu.</p></div>
+  </div>
+</div></section>
+<section id="references" class="wrap section">
+  <div class="section-head"><p class="eyebrow">Visual references</p><h2>What informed the interface</h2><p>My reference board brought together payment interfaces, event screens, mobile menus and casual game UI. I used it to study how a festive visual style could sit alongside clear controls and simple scoring.</p></div>
+  <div class="cards reference-board">
+    <article><span class="swatches" style="--a:#ecf7ff;--b:#a9ddf7;--c:#213e60"></span><h3>Winter environment</h3><p>Pale snow marks the playable space. Darker blue at the edge separates the arena from the surrounding scenery.</p></article>
+    <article><span class="swatches" style="--a:#3b8c64;--b:#d74548;--c:#f9cf83"></span><h3>Characters &amp; event identity</h3><p>Green and red make the opposing Santas recognizable at a glance. Lights and warm accents give the scene a Christmas setting.</p><a href="https://www.youtube.com/watch?v=fh7XE58dY2Q">Google India seasonal campaign ↗</a></article>
+    <article><span class="swatches" style="--a:#4285f4;--b:#bcdfff;--c:#fff"></span><h3>Mobile interface</h3><p>Rounded surfaces, a prominent primary button and compact result cards keep the interface familiar around the game.</p><a href="https://m3.material.io/">Material Design 3 ↗</a></article>
+  </div>
+</section>
+<section class="outcome section"><div class="wrap">
+  <p class="eyebrow">Final outcome</p><h2>A complete 30-second arcade loop</h2><p>I took Frostbite from projectile and collision experiments to a festive Android game with computer-controlled opponents, skill-based scoring, a touch interface and a standalone rewarded revive. It explores how a short Christmas arcade match could fit into a seasonal payments-app experience.</p>
+  <div class="actions"><a class="button primary" href="#showcase">▶ &nbsp; Watch Gameplay</a><a class="button" href="https://abeltitus006.wixsite.com/abel-abraham-titus-1" target="_top">Back to Portfolio ↗</a></div>
+</div></section>
+</main>
+<footer class="wrap footer"><span>❄ &nbsp; Frostbite: Green vs. Red</span><span>Game design &amp; development by Abel Abraham Titus</span><a href="#overview">Back to top ↑</a></footer>
+<dialog id="viewer" aria-label="Full-size media"><form method="dialog"><button class="close" aria-label="Close full-size image">×</button></form><figure><img alt=""><figcaption></figcaption></figure></dialog>
+</body>
+</html>
